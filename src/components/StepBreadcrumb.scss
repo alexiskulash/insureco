@@ -4,12 +4,10 @@
   display: flex;
   align-items: center;
   width: 100%;
-  min-width: max-content;
-  gap: var(--spacing-03);
 
   &--equal {
     .step-breadcrumb__item {
-      flex: 1 0 auto;
+      flex: 0 0 auto;
     }
   }
 }
@@ -18,6 +16,15 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-03);
+  padding: 0 var(--spacing-03);
+
+  &:first-child {
+    padding-left: 0;
+  }
+
+  &:last-child {
+    padding-right: 0;
+  }
 
   // Mobile: stack vertically
   @media (max-width: 671px) {
@@ -117,7 +124,7 @@
 }
 
 .step-breadcrumb__line {
-  flex: 1;
+  flex: 1 1 auto;
   height: 2px;
   background-color: var(--border-subtle);
   min-width: 20px;
