@@ -30,6 +30,7 @@ export default function SignUpPage() {
   const navigate = useNavigate();
 
   const [currentStep, setCurrentStep] = useState(0);
+  const [touched, setTouched] = useState({});
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -59,6 +60,58 @@ export default function SignUpPage() {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
+
+  const handleBlur = (e) => {
+    const { name } = e.target;
+    if (name) {
+      setTouched(prev => ({ ...prev, [name]: true }));
+    }
+  };
+
+  const validateEmail = (email) => {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  };
+
+  const validatePhone = (phone) => {
+    return phone.replace(/\D/g, '').length >= 10;
+  };
+
+  const validateZip = (zip) => {
+    return /^\d{5}(-\d{4})?$/.test(zip);
+  };
+
+  const validateVin = (vin) => {
+    return vin === '' || /^[A-HJ-NPR-Z0-9]{17}$/i.test(vin);
+  };
+
+  const errors = useMemo(() => {
+    return {
+      firstName: !formData.firstName ? 'First Name is required' : '',
+      lastName: !formData.lastName ? 'Last Name is required' : '',
+      email: !formData.email ? 'Email is required' : !validateEmail(formData.email) ? 'Invalid email address' : '',
+      phone: !formData.phone ? 'Phone is required' : !validatePhone(formData.phone) ? 'Invalid phone number' : '',
+
+      streetAddress: !formData.streetAddress ? 'Street Address is required' : '',
+      city: !formData.city ? 'City is required' : '',
+      state: !formData.state ? 'State is required' : '',
+      zipCode: !formData.zipCode ? 'Zip Code is required' : !validateZip(formData.zipCode) ? 'Invalid zip code' : '',
+
+      carMake: !formData.carMake ? 'Car Make is required' : '',
+      carModel: !formData.carModel ? 'Car Model is required' : '',
+      carYear: !formData.carYear ? 'Car Year is required' : '',
+      carVin: !validateVin(formData.carVin) ? 'VIN must be exactly 17 characters' : '',
+      carMileage: formData.carMileage < 0 ? 'Mileage cannot be negative' : '',
+      carMilesPerYear: formData.carMilesPerYear < 0 ? 'Miles cannot be negative' : '',
+
+      homeType: !formData.homeType ? 'Home Type is required' : '',
+      homeYear: !formData.homeYear ? 'Year Built is required' : '',
+      homeSquareFeet: formData.homeSquareFeet < 0 ? 'Square feet cannot be negative' : '',
+      homeValue: formData.homeValue < 0 ? 'Home value cannot be negative' : '',
+
+      coverageLevel: !formData.coverageLevel ? 'Coverage Level is required' : '',
+      deductible: !formData.deductible ? 'Deductible is required' : ''
+    };
+  }, [formData]);
 
   const selectInsuranceType = (value) => {
     setFormData(prev => ({ ...prev, insuranceType: value }));
@@ -95,17 +148,17 @@ export default function SignUpPage() {
     const stepId = steps[currentStep]?.id;
     switch (stepId) {
       case 'personal':
-        return formData.firstName && formData.lastName && formData.email && formData.phone;
+        return !errors.firstName && !errors.lastName && !errors.email && !errors.phone;
       case 'address':
-        return formData.streetAddress && formData.city && formData.state && formData.zipCode;
+        return !errors.streetAddress && !errors.city && !errors.state && !errors.zipCode;
       case 'insurance':
         return formData.insuranceType !== '';
       case 'car':
-        return formData.carMake && formData.carModel && formData.carYear;
+        return !errors.carMake && !errors.carModel && !errors.carYear && !errors.carVin && !errors.carMileage && !errors.carMilesPerYear;
       case 'home':
-        return formData.homeType && formData.homeYear && formData.homeSquareFeet;
+        return !errors.homeType && !errors.homeYear && !errors.homeSquareFeet && !errors.homeValue;
       case 'coverage':
-        return formData.coverageLevel && formData.deductible;
+        return !errors.coverageLevel && !errors.deductible;
       case 'review':
         return true;
       default:
@@ -114,9 +167,41 @@ export default function SignUpPage() {
   };
 
   const nextStep = () => {
-    if (isStepValid() && currentStep < steps.length - 1) {
-      setCurrentStep(prev => prev + 1);
-      window.scrollTo(0, 0);
+    if (isStepValid()) {
+      if (currentStep < steps.length - 1) {
+        setCurrentStep(prev => prev + 1);
+        window.scrollTo(0, 0);
+      }
+    } else {
+      // Mark all fields in current step as touched
+      const stepId = steps[currentStep]?.id;
+      const stepFields = [];
+
+      switch (stepId) {
+        case 'personal':
+          stepFields.push('firstName', 'lastName', 'email', 'phone');
+          break;
+        case 'address':
+          stepFields.push('streetAddress', 'city', 'state', 'zipCode');
+          break;
+        case 'car':
+          stepFields.push('carMake', 'carModel', 'carYear', 'carMileage', 'carMilesPerYear', 'carVin');
+          break;
+        case 'home':
+          stepFields.push('homeType', 'homeYear', 'homeSquareFeet', 'homeValue');
+          break;
+        case 'coverage':
+          stepFields.push('coverageLevel', 'deductible');
+          break;
+        default:
+          break;
+      }
+
+      const newTouched = { ...touched };
+      stepFields.forEach(field => {
+        newTouched[field] = true;
+      });
+      setTouched(newTouched);
     }
   };
 
@@ -154,8 +239,11 @@ export default function SignUpPage() {
                 labelText="First Name"
                 value={formData.firstName}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="Enter your first name"
                 size="lg"
+                invalid={touched.firstName && !!errors.firstName}
+                invalidText={errors.firstName}
                 required
               />
               <TextInput
@@ -164,8 +252,11 @@ export default function SignUpPage() {
                 labelText="Last Name"
                 value={formData.lastName}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="Enter your last name"
                 size="lg"
+                invalid={touched.lastName && !!errors.lastName}
+                invalidText={errors.lastName}
                 required
               />
               <TextInput
@@ -175,8 +266,11 @@ export default function SignUpPage() {
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="your.email@example.com"
                 size="lg"
+                invalid={touched.email && !!errors.email}
+                invalidText={errors.email}
                 required
               />
               <TextInput
@@ -186,17 +280,21 @@ export default function SignUpPage() {
                 type="tel"
                 value={formData.phone}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="(555) 123-4567"
                 size="lg"
+                invalid={touched.phone && !!errors.phone}
+                invalidText={errors.phone}
                 required
               />
               <TextInput
                 id="dateOfBirth"
                 name="dateOfBirth"
-                labelText="Date of Birth"
+                labelText="Date of Birth (optional)"
                 type="date"
                 value={formData.dateOfBirth}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 size="lg"
               />
             </Stack>
@@ -218,8 +316,11 @@ export default function SignUpPage() {
                 labelText="Street Address"
                 value={formData.streetAddress}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="123 Main Street"
                 size="lg"
+                invalid={touched.streetAddress && !!errors.streetAddress}
+                invalidText={errors.streetAddress}
                 required
               />
               <TextInput
@@ -228,8 +329,11 @@ export default function SignUpPage() {
                 labelText="City"
                 value={formData.city}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="Your city"
                 size="lg"
+                invalid={touched.city && !!errors.city}
+                invalidText={errors.city}
                 required
               />
               <Select
@@ -238,7 +342,10 @@ export default function SignUpPage() {
                 labelText="State"
                 value={formData.state}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 size="lg"
+                invalid={touched.state && !!errors.state}
+                invalidText={errors.state}
                 required
               >
                 <SelectItem disabled hidden value="" text="Select State" />
@@ -299,8 +406,11 @@ export default function SignUpPage() {
                 labelText="Zip"
                 value={formData.zipCode}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="12345"
                 size="lg"
+                invalid={touched.zipCode && !!errors.zipCode}
+                invalidText={errors.zipCode}
                 required
               />
             </Stack>
@@ -368,8 +478,11 @@ export default function SignUpPage() {
                 labelText="Make"
                 value={formData.carMake}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="e.g. Toyota, Ford"
                 size="lg"
+                invalid={touched.carMake && !!errors.carMake}
+                invalidText={errors.carMake}
                 required
               />
               <TextInput
@@ -378,8 +491,11 @@ export default function SignUpPage() {
                 labelText="Model"
                 value={formData.carModel}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder="e.g. Corolla, Bronco"
                 size="lg"
+                invalid={touched.carModel && !!errors.carModel}
+                invalidText={errors.carModel}
                 required
               />
               <Select
@@ -388,7 +504,10 @@ export default function SignUpPage() {
                 labelText="Year"
                 value={formData.carYear}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 size="lg"
+                invalid={touched.carYear && !!errors.carYear}
+                invalidText={errors.carYear}
                 required
               >
                 <SelectItem disabled hidden value="" text="Select Year" />
@@ -399,20 +518,26 @@ export default function SignUpPage() {
               <NumberInput
                 id="carMileage"
                 name="carMileage"
-                label="Mileage"
+                label="Mileage (optional)"
                 value={formData.carMileage || ''}
                 onChange={(e, { value }) => setFormData(prev => ({ ...prev, carMileage: value }))}
+                onBlur={handleBlur}
                 min={0}
                 size="lg"
+                invalid={touched.carMileage && !!errors.carMileage}
+                invalidText={errors.carMileage}
               />
               <NumberInput
                 id="carMilesPerYear"
                 name="carMilesPerYear"
-                label="Miles driven per year"
+                label="Miles driven per year (optional)"
                 value={formData.carMilesPerYear || ''}
                 onChange={(e, { value }) => setFormData(prev => ({ ...prev, carMilesPerYear: value }))}
+                onBlur={handleBlur}
                 min={0}
                 size="lg"
+                invalid={touched.carMilesPerYear && !!errors.carMilesPerYear}
+                invalidText={errors.carMilesPerYear}
               />
               <TextInput
                 id="carVin"
@@ -421,8 +546,11 @@ export default function SignUpPage() {
                 helperText="17 digits"
                 value={formData.carVin}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 placeholder=""
                 size="lg"
+                invalid={touched.carVin && !!errors.carVin}
+                invalidText={errors.carVin}
               />
             </Stack>
           </>
@@ -443,7 +571,10 @@ export default function SignUpPage() {
                 labelText="Home Type"
                 value={formData.homeType}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 size="lg"
+                invalid={touched.homeType && !!errors.homeType}
+                invalidText={errors.homeType}
                 required
               >
                 <SelectItem disabled hidden value="" text="Select Type" />
@@ -458,7 +589,10 @@ export default function SignUpPage() {
                 labelText="Year Built"
                 value={formData.homeYear}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 size="lg"
+                invalid={touched.homeYear && !!errors.homeYear}
+                invalidText={errors.homeYear}
                 required
               >
                 <SelectItem disabled hidden value="" text="Select Year" />
@@ -469,22 +603,28 @@ export default function SignUpPage() {
               <NumberInput
                 id="homeSquareFeet"
                 name="homeSquareFeet"
-                label="Square Feet"
+                label="Square Feet (optional)"
                 helperText="We'll confirm this more accurately later"
                 value={formData.homeSquareFeet || ''}
                 onChange={(e, { value }) => setFormData(prev => ({ ...prev, homeSquareFeet: value }))}
+                onBlur={handleBlur}
                 min={0}
                 size="lg"
+                invalid={touched.homeSquareFeet && !!errors.homeSquareFeet}
+                invalidText={errors.homeSquareFeet}
               />
               <NumberInput
                 id="homeValue"
                 name="homeValue"
-                label="Estimated Home Value"
+                label="Estimated Home Value (optional)"
                 helperText="We'll confirm this more accurately later"
                 value={formData.homeValue || ''}
                 onChange={(e, { value }) => setFormData(prev => ({ ...prev, homeValue: value }))}
+                onBlur={handleBlur}
                 min={0}
                 size="lg"
+                invalid={touched.homeValue && !!errors.homeValue}
+                invalidText={errors.homeValue}
               />
             </Stack>
           </>
@@ -505,7 +645,10 @@ export default function SignUpPage() {
                 labelText="Coverage Level"
                 value={formData.coverageLevel}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 size="lg"
+                invalid={touched.coverageLevel && !!errors.coverageLevel}
+                invalidText={errors.coverageLevel}
                 required
               >
                 <SelectItem disabled hidden value="" text="Select Level" />
@@ -519,7 +662,10 @@ export default function SignUpPage() {
                 labelText="Deductible"
                 value={formData.deductible}
                 onChange={handleChange}
+                onBlur={handleBlur}
                 size="lg"
+                invalid={touched.deductible && !!errors.deductible}
+                invalidText={errors.deductible}
                 required
               >
                 <SelectItem disabled hidden value="" text="Select Deductible" />
@@ -630,7 +776,6 @@ export default function SignUpPage() {
                   <Button
                     kind="primary"
                     onClick={nextStep}
-                    disabled={!isStepValid()}
                     renderIcon={ArrowRight}
                     className="btn-next"
                   >
@@ -640,7 +785,6 @@ export default function SignUpPage() {
                   <Button
                     kind="primary"
                     type="submit"
-                    disabled={!isStepValid()}
                     renderIcon={Checkmark}
                     className="btn-submit"
                   >
