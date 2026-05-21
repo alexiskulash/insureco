@@ -18,6 +18,7 @@ import {
   ArrowRight,
 } from '@carbon/icons-react';
 import { useNavigate } from 'react-router-dom';
+import MarketSummary from '../components/MarketSummary';
 import './LandingPage.scss';
 
 export default function LandingPage() {
@@ -76,7 +77,7 @@ export default function LandingPage() {
                 Protect Your Future with Confidence
               </Heading>
               <p className="hero-tagline">
-                Comprehensive car and home insurance designed for the modern world. 
+                Comprehensive car and home insurance designed for the modern world.
                 Get covered in minutes with InsureCo.
               </p>
               <div className="hero-actions">
@@ -97,6 +98,15 @@ export default function LandingPage() {
                 </Button>
               </div>
             </div>
+          </Column>
+        </Grid>
+      </section>
+
+      {/* Market Summary Section */}
+      <section className="market-summary-section">
+        <Grid>
+          <Column lg={16} md={8} sm={4}>
+            <MarketSummary />
           </Column>
         </Grid>
       </section>

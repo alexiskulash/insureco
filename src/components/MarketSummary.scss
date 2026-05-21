@@ -1,0 +1,427 @@
+.market-summary-container {
+  font-family: Inter, system-ui, -apple-system, "system-ui", "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 16px;
+  letter-spacing: normal;
+  background-color: rgb(245, 245, 250);
+}
+
+.mobile-tabs-container {
+  display: none;
+  margin-bottom: 15px;
+}
+
+.tab-active {
+  appearance: auto;
+  background-color: rgb(8, 6, 42);
+  border-radius: 4px;
+  border-color: rgb(255, 255, 255);
+  color: rgb(255, 255, 255);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15.9996px;
+  margin-right: 20px;
+  outline: rgb(255, 255, 255) none 1.5px;
+  padding: 4px 8px;
+  text-align: center;
+  text-decoration-color: rgb(255, 255, 255);
+  text-emphasis-color: rgb(255, 255, 255);
+}
+
+.tab-inactive {
+  appearance: auto;
+  background-color: rgba(0, 0, 0, 0);
+  border-color: rgb(0, 0, 0);
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 15.9996px;
+  margin-right: 20px;
+  outline: rgb(0, 0, 0) none 1.5px;
+  padding: 4px 8px;
+  text-align: center;
+  text-decoration-color: rgb(0, 0, 0);
+  text-emphasis-color: rgb(0, 0, 0);
+}
+
+.divider {
+  border-color: rgb(129, 129, 129);
+  color: rgb(129, 129, 129);
+  font-size: 12px;
+  line-height: 15.9996px;
+  margin-bottom: 20px;
+  outline: rgb(129, 129, 129) none 1.5px;
+  text-decoration-color: rgb(129, 129, 129);
+  text-emphasis-color: rgb(129, 129, 129);
+}
+
+.market-regions-wrapper {
+  background-color: rgb(245, 245, 250);
+  display: flex;
+  justify-content: space-between;
+  padding: 32px;
+}
+
+.market-region {
+  flex-basis: 48%;
+}
+
+.region-title {
+  font-weight: 600;
+  line-height: 24px;
+  padding-bottom: 16px;
+  padding-left: 16px;
+  position: relative;
+}
+
+.market-table-container {
+  min-width: 336px;
+}
+
+.market-table {
+  border-collapse: collapse;
+  display: table;
+  table-layout: fixed;
+  width: 100%;
+}
+
+.market-thead {
+  border-collapse: collapse;
+  display: table-header-group;
+}
+
+.market-tr-head {
+  border-collapse: collapse;
+  display: table-row;
+}
+
+.market-th-symbol {
+  border-collapse: collapse;
+  border-color: rgb(27, 27, 27);
+  color: rgb(27, 27, 27);
+  display: table-cell;
+  font-size: 12px;
+  line-height: 12px;
+  outline: rgb(27, 27, 27) none 1.5px;
+  padding-bottom: 8px;
+  padding-right: 8px;
+  text-align: left;
+  text-decoration-color: rgb(27, 27, 27);
+  text-emphasis-color: rgb(27, 27, 27);
+  white-space: pre-wrap;
+  width: 35%;
+}
+
+.market-th-last, .market-th-change {
+  border-collapse: collapse;
+  border-color: rgb(27, 27, 27);
+  color: rgb(27, 27, 27);
+  display: table-cell;
+  font-size: 12px;
+  line-height: 12px;
+  outline: rgb(27, 27, 27) none 1.5px;
+  padding-bottom: 8px;
+  padding-right: 8px;
+  text-align: right;
+  text-decoration-color: rgb(27, 27, 27);
+  text-emphasis-color: rgb(27, 27, 27);
+  white-space: pre-wrap;
+  width: 32%;
+}
+
+.market-tbody {
+  border-collapse: collapse;
+  display: table-row-group;
+}
+
+.market-tr {
+  border-collapse: collapse;
+  border-color: rgb(196, 196, 201) rgb(8, 6, 42) rgb(8, 6, 42);
+  border-top: 1px solid rgb(196, 196, 201);
+  display: table-row;
+}
+
+.market-tr-border-bottom {
+  border-bottom: 1px solid rgb(196, 196, 201);
+  border-collapse: collapse;
+  border-color: rgb(221, 29, 40) rgb(221, 29, 40) rgb(196, 196, 201);
+  display: table-row;
+}
+
+.market-tr-border-bottom-europe {
+  border-bottom: 1px solid rgb(196, 196, 201);
+  border-collapse: collapse;
+  border-color: rgb(4, 130, 61) rgb(4, 130, 61) rgb(196, 196, 201);
+  display: table-row;
+}
+
+.market-td-symbol {
+  background-color: rgb(245, 245, 250);
+  border-collapse: collapse;
+  display: table-cell;
+  font-weight: 600;
+  line-height: 24px;
+  padding: 0 8px 10px 8px;
+  text-align: left;
+  width: 35%;
+}
+
+.market-td-symbol-alt {
+  background-color: rgb(255, 255, 255);
+  border-collapse: collapse;
+  display: table-cell;
+  font-weight: 600;
+  line-height: 24px;
+  padding: 0 8px 10px 8px;
+  text-align: left;
+  width: 35%;
+}
+
+.symbol-info {
+  border-collapse: collapse;
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: left;
+}
+
+.symbol-id {
+  border-collapse: collapse;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  padding-top: 9px;
+  text-align: left;
+}
+
+.symbol-name {
+  border-collapse: collapse;
+  border-color: rgb(112, 112, 112);
+  color: rgb(112, 112, 112);
+  font-size: 12px;
+  line-height: 18px;
+  outline: rgb(112, 112, 112) none 1.5px;
+  overflow: hidden;
+  text-align: left;
+  text-decoration-color: rgb(112, 112, 112);
+  text-emphasis-color: rgb(112, 112, 112);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.market-td-last {
+  background-color: rgb(245, 245, 250);
+  border-collapse: collapse;
+  display: table-cell;
+  font-size: 14px;
+  line-height: 21px;
+  padding-bottom: 10px;
+  padding-right: 8px;
+  text-align: right;
+  white-space: nowrap;
+  width: 32%;
+}
+
+.market-td-last-alt {
+  background-color: rgb(255, 255, 255);
+  border-collapse: collapse;
+  display: table-cell;
+  font-size: 14px;
+  line-height: 21px;
+  padding-bottom: 10px;
+  padding-right: 8px;
+  text-align: right;
+  white-space: nowrap;
+  width: 32%;
+}
+
+.market-td-change-negative {
+  background-color: rgb(245, 245, 250);
+  border-collapse: collapse;
+  border-color: rgb(221, 29, 40);
+  color: rgb(221, 29, 40);
+  display: table-cell;
+  font-size: 14px;
+  line-height: 21px;
+  outline: rgb(221, 29, 40) none 1.5px;
+  padding-bottom: 10px;
+  padding-right: 8px;
+  text-align: right;
+  text-decoration-color: rgb(221, 29, 40);
+  text-emphasis-color: rgb(221, 29, 40);
+  white-space: nowrap;
+  width: 32%;
+}
+
+.market-td-change-negative-alt {
+  background-color: rgb(255, 255, 255);
+  border-collapse: collapse;
+  border-color: rgb(221, 29, 40);
+  color: rgb(221, 29, 40);
+  display: table-cell;
+  font-size: 14px;
+  line-height: 21px;
+  outline: rgb(221, 29, 40) none 1.5px;
+  padding-bottom: 10px;
+  padding-right: 8px;
+  text-align: right;
+  text-decoration-color: rgb(221, 29, 40);
+  text-emphasis-color: rgb(221, 29, 40);
+  white-space: nowrap;
+  width: 32%;
+}
+
+.change-info-negative {
+  border-collapse: collapse;
+  border-color: rgb(221, 29, 40);
+  color: rgb(221, 29, 40);
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 21px;
+  outline: rgb(221, 29, 40) none 1.5px;
+  text-align: right;
+  text-decoration-color: rgb(221, 29, 40);
+  text-emphasis-color: rgb(221, 29, 40);
+  white-space: nowrap;
+}
+
+.market-td-change-positive {
+  background-color: rgb(245, 245, 250);
+  border-collapse: collapse;
+  border-color: rgb(4, 130, 61);
+  color: rgb(4, 130, 61);
+  display: table-cell;
+  font-size: 14px;
+  line-height: 21px;
+  outline: rgb(4, 130, 61) none 1.5px;
+  padding-bottom: 10px;
+  padding-right: 8px;
+  text-align: right;
+  text-decoration-color: rgb(4, 130, 61);
+  text-emphasis-color: rgb(4, 130, 61);
+  white-space: nowrap;
+  width: 32%;
+}
+
+.market-td-change-positive-alt {
+  background-color: rgb(255, 255, 255);
+  border-collapse: collapse;
+  border-color: rgb(4, 130, 61);
+  color: rgb(4, 130, 61);
+  display: table-cell;
+  font-size: 14px;
+  line-height: 21px;
+  outline: rgb(4, 130, 61) none 1.5px;
+  padding-bottom: 10px;
+  padding-right: 8px;
+  text-align: right;
+  text-decoration-color: rgb(4, 130, 61);
+  text-emphasis-color: rgb(4, 130, 61);
+  white-space: nowrap;
+  width: 32%;
+}
+
+.change-info-positive {
+  border-collapse: collapse;
+  border-color: rgb(4, 130, 61);
+  color: rgb(4, 130, 61);
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  line-height: 21px;
+  outline: rgb(4, 130, 61) none 1.5px;
+  text-align: right;
+  text-decoration-color: rgb(4, 130, 61);
+  text-emphasis-color: rgb(4, 130, 61);
+  white-space: nowrap;
+}
+
+/* Skeleton Loading Elements */
+.skeleton-table-wrapper {
+  display: none;
+}
+
+.skeleton-table {
+  background-color: rgb(255, 255, 255);
+  border-collapse: collapse;
+  display: table;
+  position: relative;
+  width: 100%;
+  z-index: 2;
+}
+
+.skeleton-tbody {
+  border-collapse: collapse;
+  display: table-row-group;
+}
+
+.skeleton-tr-border-bottom {
+  border-bottom: 1px solid rgb(198, 198, 208);
+  border-collapse: collapse;
+  border-color: rgb(8, 6, 42) rgb(8, 6, 42) rgb(198, 198, 208);
+  display: table-row;
+}
+
+.skeleton-th {
+  border-collapse: collapse;
+  display: table-cell;
+  padding: 9.6px 10px 8px 10px;
+  text-align: center;
+  vertical-align: top;
+}
+
+.skeleton-tr {
+  border-collapse: collapse;
+  display: table-row;
+}
+
+.skeleton-td {
+  border-collapse: collapse;
+  display: table-cell;
+  padding: 9.6px 10px;
+  vertical-align: top;
+}
+
+.skeleton-span-small {
+  animation: 1.6s linear infinite loaderAnimation;
+  background-image: linear-gradient(-90deg, rgb(245, 245, 250) 0%, rgb(230, 230, 230) 50%, rgb(245, 245, 250) 100%);
+  background-size: 600px;
+  border-radius: 3px;
+  display: inline-block;
+  height: 12px;
+  margin-bottom: 5.2px;
+  min-width: 15px;
+  width: calc(100% - 5px);
+}
+
+.skeleton-span-large {
+  animation: 1.6s linear infinite loaderAnimation;
+  background-image: linear-gradient(-90deg, rgb(245, 245, 250) 0%, rgb(230, 230, 230) 50%, rgb(245, 245, 250) 100%);
+  background-size: 600px;
+  border-radius: 3px;
+  display: inline-block;
+  height: 32px;
+  margin-bottom: 5.2px;
+  min-width: 15px;
+  width: 50%;
+}
+
+.data-unavailable {
+  display: none;
+}
+
+@keyframes loaderAnimation {
+  0% {
+    background-position: 600px 0;
+  }
+  100% {
+    background-position: -600px 0;
+  }
+}
