@@ -8,7 +8,9 @@ import {
   Select,
   SelectItem,
   Button,
-  Tile
+  Tile,
+  TileGroup,
+  RadioTile
 } from '@carbon/react';
 import { ArrowRight, ArrowLeft, Checkmark } from '@carbon/icons-react';
 import StepBreadcrumb from '../components/StepBreadcrumb';
@@ -55,9 +57,80 @@ export default function SignUpPage() {
     deductible: ''
   });
 
+  const [touched, setTouched] = useState({});
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleBlur = (e) => {
+    const { name } = e.target;
+    if (name) {
+      setTouched(prev => ({ ...prev, [name]: true }));
+    }
+  };
+
+  const validateField = (name, value) => {
+    switch (name) {
+      case 'firstName':
+      case 'lastName':
+      case 'streetAddress':
+      case 'city':
+      case 'carMake':
+      case 'carModel':
+        return String(value).trim() === '' ? 'This field is required' : '';
+      case 'email':
+        if (String(value).trim() === '') return 'This field is required';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value)) ? '' : 'Please enter a valid email address';
+      case 'phone':
+        if (String(value).trim() === '') return 'This field is required';
+        const digits = String(value).replace(/\D/g, '');
+        return digits.length >= 10 ? '' : 'Please enter a valid 10-digit phone number';
+      case 'dateOfBirth':
+        return value === '' ? 'Date of birth is required' : '';
+      case 'state':
+        return value === '' ? 'Please select a state' : '';
+      case 'zipCode':
+        if (String(value).trim() === '') return 'This field is required';
+        return /^\d{5}(-\d{4})?$/.test(String(value)) ? '' : 'Please enter a valid zip code';
+      case 'carYear':
+        return value === '' ? 'Please select a year' : '';
+      case 'carMileage':
+        if (value === '') return 'This field is required';
+        return Number(value) < 0 ? 'Please enter a valid mileage' : '';
+      case 'carMilesPerYear':
+        if (value === '') return 'This field is required';
+        return Number(value) < 0 ? 'Please enter a valid miles per year' : '';
+      case 'carVin':
+        if (value) {
+          return /^[A-HJ-NPR-Z0-9]{17}$/i.test(String(value)) ? '' : 'VIN must be exactly 17 characters';
+        }
+        return '';
+      case 'homeType':
+        return value === '' ? 'Please select a home type' : '';
+      case 'homeYear':
+        return value === '' ? 'Please select a year built' : '';
+      case 'homeSquareFeet':
+        if (value === '') return 'This field is required';
+        return Number(value) <= 0 ? 'Please enter a valid square footage' : '';
+      case 'homeValue':
+        if (value === '') return 'This field is required';
+        return Number(value) <= 0 ? 'Please enter a valid home value' : '';
+      case 'coverageLevel':
+        return value === '' ? 'Please select a coverage level' : '';
+      case 'deductible':
+        return value === '' ? 'Please select a deductible' : '';
+      default:
+        return '';
+    }
+  };
+
+  const getFieldError = (name) => {
+    if (touched[name]) {
+      return validateField(name, formData[name]);
+    }
+    return '';
   };
 
   const selectInsuranceType = (value) => {
@@ -95,17 +168,33 @@ export default function SignUpPage() {
     const stepId = steps[currentStep]?.id;
     switch (stepId) {
       case 'personal':
-        return formData.firstName && formData.lastName && formData.email && formData.phone;
+        return !validateField('firstName', formData.firstName) &&
+               !validateField('lastName', formData.lastName) &&
+               !validateField('email', formData.email) &&
+               !validateField('phone', formData.phone) &&
+               !validateField('dateOfBirth', formData.dateOfBirth);
       case 'address':
-        return formData.streetAddress && formData.city && formData.state && formData.zipCode;
+        return !validateField('streetAddress', formData.streetAddress) &&
+               !validateField('city', formData.city) &&
+               !validateField('state', formData.state) &&
+               !validateField('zipCode', formData.zipCode);
       case 'insurance':
         return formData.insuranceType !== '';
       case 'car':
-        return formData.carMake && formData.carModel && formData.carYear;
+        return !validateField('carMake', formData.carMake) &&
+               !validateField('carModel', formData.carModel) &&
+               !validateField('carYear', formData.carYear) &&
+               !validateField('carMileage', formData.carMileage) &&
+               !validateField('carMilesPerYear', formData.carMilesPerYear) &&
+               !validateField('carVin', formData.carVin);
       case 'home':
-        return formData.homeType && formData.homeYear && formData.homeSquareFeet;
+        return !validateField('homeType', formData.homeType) &&
+               !validateField('homeYear', formData.homeYear) &&
+               !validateField('homeSquareFeet', formData.homeSquareFeet) &&
+               !validateField('homeValue', formData.homeValue);
       case 'coverage':
-        return formData.coverageLevel && formData.deductible;
+        return !validateField('coverageLevel', formData.coverageLevel) &&
+               !validateField('deductible', formData.deductible);
       case 'review':
         return true;
       default:
@@ -113,7 +202,26 @@ export default function SignUpPage() {
     }
   };
 
+  const markStepTouched = () => {
+    const stepId = steps[currentStep]?.id;
+    const fieldsToTouch = {};
+
+    let fields = [];
+    if (stepId === 'personal') fields = ['firstName', 'lastName', 'email', 'phone', 'dateOfBirth'];
+    if (stepId === 'address') fields = ['streetAddress', 'city', 'state', 'zipCode'];
+    if (stepId === 'car') fields = ['carMake', 'carModel', 'carYear', 'carMileage', 'carMilesPerYear', 'carVin'];
+    if (stepId === 'home') fields = ['homeType', 'homeYear', 'homeSquareFeet', 'homeValue'];
+    if (stepId === 'coverage') fields = ['coverageLevel', 'deductible'];
+
+    fields.forEach(field => {
+      fieldsToTouch[field] = true;
+    });
+
+    setTouched(prev => ({ ...prev, ...fieldsToTouch }));
+  };
+
   const nextStep = () => {
+    markStepTouched();
     if (isStepValid() && currentStep < steps.length - 1) {
       setCurrentStep(prev => prev + 1);
       window.scrollTo(0, 0);
@@ -129,6 +237,7 @@ export default function SignUpPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    markStepTouched();
     if (isStepValid()) {
       console.log('Form submitted:', formData);
       navigate('/dashboard');
@@ -154,6 +263,9 @@ export default function SignUpPage() {
                 labelText="First Name"
                 value={formData.firstName}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('firstName')}
+                invalidText={getFieldError('firstName')}
                 placeholder="Enter your first name"
                 size="lg"
                 required
@@ -164,6 +276,9 @@ export default function SignUpPage() {
                 labelText="Last Name"
                 value={formData.lastName}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('lastName')}
+                invalidText={getFieldError('lastName')}
                 placeholder="Enter your last name"
                 size="lg"
                 required
@@ -175,6 +290,9 @@ export default function SignUpPage() {
                 type="email"
                 value={formData.email}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('email')}
+                invalidText={getFieldError('email')}
                 placeholder="your.email@example.com"
                 size="lg"
                 required
@@ -186,6 +304,9 @@ export default function SignUpPage() {
                 type="tel"
                 value={formData.phone}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('phone')}
+                invalidText={getFieldError('phone')}
                 placeholder="(555) 123-4567"
                 size="lg"
                 required
@@ -197,7 +318,11 @@ export default function SignUpPage() {
                 type="date"
                 value={formData.dateOfBirth}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('dateOfBirth')}
+                invalidText={getFieldError('dateOfBirth')}
                 size="lg"
+                required
               />
             </Stack>
           </>
@@ -218,6 +343,9 @@ export default function SignUpPage() {
                 labelText="Street Address"
                 value={formData.streetAddress}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('streetAddress')}
+                invalidText={getFieldError('streetAddress')}
                 placeholder="123 Main Street"
                 size="lg"
                 required
@@ -228,6 +356,9 @@ export default function SignUpPage() {
                 labelText="City"
                 value={formData.city}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('city')}
+                invalidText={getFieldError('city')}
                 placeholder="Your city"
                 size="lg"
                 required
@@ -238,6 +369,9 @@ export default function SignUpPage() {
                 labelText="State"
                 value={formData.state}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('state')}
+                invalidText={getFieldError('state')}
                 size="lg"
                 required
               >
@@ -299,6 +433,9 @@ export default function SignUpPage() {
                 labelText="Zip"
                 value={formData.zipCode}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('zipCode')}
+                invalidText={getFieldError('zipCode')}
                 placeholder="12345"
                 size="lg"
                 required
@@ -316,39 +453,48 @@ export default function SignUpPage() {
             </div>
             <p className="form-step-description">Which insurance coverage are you looking for</p>
             <div className="insurance-options">
-              {[
-                {
-                  value: 'car',
-                  title: 'Car Insurance',
-                  description: 'Get comprehensive coverage for your vehicle',
-                  icons: [<CarSVG key="car" />]
-                },
-                {
-                  value: 'home',
-                  title: 'Home Insurance',
-                  description: 'Protect your most important asset for your family',
-                  icons: [<HomeSVG key="home" />]
-                },
-                {
-                  value: 'both',
-                  title: 'Both Home and Car',
-                  description: 'Insure both and get bundle savings',
-                  icons: [<CarSVG key="car" />, <HomeSVG key="home" />]
-                }
-              ].map(({ value, title, description, icons }) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={`insurance-option-tile ${formData.insuranceType === value ? 'insurance-option-tile--selected' : ''}`}
-                  onClick={() => selectInsuranceType(value)}
-                >
-                  <div className="insurance-option-icons">{icons}</div>
-                  <div className="insurance-option-text">
-                    <h3 className="insurance-option-title">{title}</h3>
-                    <p className="insurance-option-description">{description}</p>
-                  </div>
-                </button>
-              ))}
+              <TileGroup
+                name="insuranceType"
+                valueSelected={formData.insuranceType}
+                onChange={(value) => selectInsuranceType(value)}
+                style={{ width: '100%', gap: 'var(--spacing-03)', display: 'flex', flexDirection: 'column' }}
+              >
+                {[
+                  {
+                    value: 'car',
+                    title: 'Car Insurance',
+                    description: 'Get comprehensive coverage for your vehicle',
+                    icons: [<CarSVG key="car" />]
+                  },
+                  {
+                    value: 'home',
+                    title: 'Home Insurance',
+                    description: 'Protect your most important asset for your family',
+                    icons: [<HomeSVG key="home" />]
+                  },
+                  {
+                    value: 'both',
+                    title: 'Both Home and Car',
+                    description: 'Insure both and get bundle savings',
+                    icons: [<CarSVG key="car" />, <HomeSVG key="home" />]
+                  }
+                ].map(({ value, title, description, icons }) => (
+                  <RadioTile
+                    key={value}
+                    id={`insurance-type-${value}`}
+                    value={value}
+                    className="insurance-option-tile"
+                  >
+                    <div className="insurance-option-content">
+                      <div className="insurance-option-icons">{icons}</div>
+                      <div className="insurance-option-text">
+                        <h3 className="insurance-option-title">{title}</h3>
+                        <p className="insurance-option-description">{description}</p>
+                      </div>
+                    </div>
+                  </RadioTile>
+                ))}
+              </TileGroup>
             </div>
           </>
         );
@@ -368,6 +514,9 @@ export default function SignUpPage() {
                 labelText="Make"
                 value={formData.carMake}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('carMake')}
+                invalidText={getFieldError('carMake')}
                 placeholder="e.g. Toyota, Ford"
                 size="lg"
                 required
@@ -378,6 +527,9 @@ export default function SignUpPage() {
                 labelText="Model"
                 value={formData.carModel}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('carModel')}
+                invalidText={getFieldError('carModel')}
                 placeholder="e.g. Corolla, Bronco"
                 size="lg"
                 required
@@ -388,6 +540,9 @@ export default function SignUpPage() {
                 labelText="Year"
                 value={formData.carYear}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('carYear')}
+                invalidText={getFieldError('carYear')}
                 size="lg"
                 required
               >
@@ -402,8 +557,12 @@ export default function SignUpPage() {
                 label="Mileage"
                 value={formData.carMileage || ''}
                 onChange={(e, { value }) => setFormData(prev => ({ ...prev, carMileage: value }))}
+                onBlur={(e) => handleBlur({ target: { name: 'carMileage' } })}
+                invalid={!!getFieldError('carMileage')}
+                invalidText={getFieldError('carMileage')}
                 min={0}
                 size="lg"
+                required
               />
               <NumberInput
                 id="carMilesPerYear"
@@ -411,8 +570,12 @@ export default function SignUpPage() {
                 label="Miles driven per year"
                 value={formData.carMilesPerYear || ''}
                 onChange={(e, { value }) => setFormData(prev => ({ ...prev, carMilesPerYear: value }))}
+                onBlur={(e) => handleBlur({ target: { name: 'carMilesPerYear' } })}
+                invalid={!!getFieldError('carMilesPerYear')}
+                invalidText={getFieldError('carMilesPerYear')}
                 min={0}
                 size="lg"
+                required
               />
               <TextInput
                 id="carVin"
@@ -421,6 +584,9 @@ export default function SignUpPage() {
                 helperText="17 digits"
                 value={formData.carVin}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('carVin')}
+                invalidText={getFieldError('carVin')}
                 placeholder=""
                 size="lg"
               />
@@ -443,6 +609,9 @@ export default function SignUpPage() {
                 labelText="Home Type"
                 value={formData.homeType}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('homeType')}
+                invalidText={getFieldError('homeType')}
                 size="lg"
                 required
               >
@@ -458,6 +627,9 @@ export default function SignUpPage() {
                 labelText="Year Built"
                 value={formData.homeYear}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('homeYear')}
+                invalidText={getFieldError('homeYear')}
                 size="lg"
                 required
               >
@@ -473,8 +645,12 @@ export default function SignUpPage() {
                 helperText="We'll confirm this more accurately later"
                 value={formData.homeSquareFeet || ''}
                 onChange={(e, { value }) => setFormData(prev => ({ ...prev, homeSquareFeet: value }))}
+                onBlur={(e) => handleBlur({ target: { name: 'homeSquareFeet' } })}
+                invalid={!!getFieldError('homeSquareFeet')}
+                invalidText={getFieldError('homeSquareFeet')}
                 min={0}
                 size="lg"
+                required
               />
               <NumberInput
                 id="homeValue"
@@ -483,8 +659,12 @@ export default function SignUpPage() {
                 helperText="We'll confirm this more accurately later"
                 value={formData.homeValue || ''}
                 onChange={(e, { value }) => setFormData(prev => ({ ...prev, homeValue: value }))}
+                onBlur={(e) => handleBlur({ target: { name: 'homeValue' } })}
+                invalid={!!getFieldError('homeValue')}
+                invalidText={getFieldError('homeValue')}
                 min={0}
                 size="lg"
+                required
               />
             </Stack>
           </>
@@ -505,6 +685,9 @@ export default function SignUpPage() {
                 labelText="Coverage Level"
                 value={formData.coverageLevel}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('coverageLevel')}
+                invalidText={getFieldError('coverageLevel')}
                 size="lg"
                 required
               >
@@ -519,6 +702,9 @@ export default function SignUpPage() {
                 labelText="Deductible"
                 value={formData.deductible}
                 onChange={handleChange}
+                onBlur={handleBlur}
+                invalid={!!getFieldError('deductible')}
+                invalidText={getFieldError('deductible')}
                 size="lg"
                 required
               >
