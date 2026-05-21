@@ -1,8 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Grid,
-  Column,
   Form,
   Stack,
   TextInput,
@@ -10,17 +8,27 @@ import {
   Select,
   SelectItem,
   Button,
-  TileGroup,
-  RadioTile,
   Tile
 } from '@carbon/react';
-import { Car, Home as HomeIcon, ArrowRight, ArrowLeft, Checkmark } from '@carbon/icons-react';
+import { ArrowRight, ArrowLeft, Checkmark } from '@carbon/icons-react';
 import StepBreadcrumb from '../components/StepBreadcrumb';
 import './SignUpPage.scss';
 
+const CarSVG = () => (
+  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M27.5063 14.9437L20.2594 12.3375L17.2219 8.53125C16.9582 8.20912 16.6264 7.94952 16.2503 7.77118C15.8742 7.59285 15.4631 7.50023 15.0469 7.5H7.54688C7.08935 7.50236 6.63932 7.61631 6.2358 7.83196C5.83228 8.0476 5.48746 8.35844 5.23125 8.7375L2.69062 12.4875C2.16433 13.2587 1.88032 14.1695 1.875 15.1031V22.5C1.875 22.7486 1.97377 22.9871 2.14959 23.1629C2.3254 23.3387 2.56386 23.4375 2.8125 23.4375H4.81875C5.03464 24.2319 5.50594 24.9332 6.15993 25.4332C6.81393 25.9332 7.61428 26.2041 8.4375 26.2041C9.26072 26.2041 10.0611 25.9332 10.7151 25.4332C11.3691 24.9332 11.8404 24.2319 12.0562 23.4375H17.9437C18.1596 24.2319 18.6309 24.9332 19.2849 25.4332C19.9389 25.9332 20.7393 26.2041 21.5625 26.2041C22.3857 26.2041 23.1861 25.9332 23.8401 25.4332C24.4941 24.9332 24.9654 24.2319 25.1813 23.4375H27.1875C27.4361 23.4375 27.6746 23.3387 27.8504 23.1629C28.0262 22.9871 28.125 22.7486 28.125 22.5V15.825C28.1249 15.6323 28.0655 15.4444 27.9548 15.2867C27.844 15.129 27.6874 15.0093 27.5063 14.9437Z" fill="currentColor"/>
+  </svg>
+);
+
+const HomeSVG = () => (
+  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M15.574 2.07551C15.4076 1.94565 15.2026 1.87512 14.9915 1.87512C14.7804 1.87512 14.5754 1.94565 14.409 2.07551L0.9375 12.5808L2.10253 14.0542L3.75 12.7697V24.3751C3.75102 24.872 3.94889 25.3484 4.3003 25.6998C4.65171 26.0512 5.12803 26.249 5.625 26.2501H24.375C24.872 26.2491 25.3484 26.0513 25.6998 25.6999C26.0512 25.3484 26.2491 24.8721 26.25 24.3751V12.7782L27.8975 14.0626L29.0625 12.589L15.574 2.07551ZM16.875 24.3751H13.125V16.8751H16.875V24.3751ZM18.75 24.3751V16.8751C18.7494 16.378 18.5517 15.9014 18.2002 15.5499C17.8487 15.1984 17.3721 15.0006 16.875 15.0001H13.125C12.6279 15.0006 12.1512 15.1983 11.7997 15.5498C11.4482 15.9013 11.2505 16.3779 11.25 16.8751V24.3751H5.625V11.3077L15 4.0046L24.375 11.3176V24.3751H18.75Z" fill="currentColor"/>
+  </svg>
+);
+
 export default function SignUpPage() {
   const navigate = useNavigate();
-  
+
   const [currentStep, setCurrentStep] = useState(0);
   const [formData, setFormData] = useState({
     firstName: '',
@@ -36,6 +44,8 @@ export default function SignUpPage() {
     carMake: '',
     carModel: '',
     carYear: '',
+    carMileage: '',
+    carMilesPerYear: '',
     carVin: '',
     homeType: '',
     homeYear: '',
@@ -50,11 +60,10 @@ export default function SignUpPage() {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleTileChange = (value) => {
+  const selectInsuranceType = (value) => {
     setFormData(prev => ({ ...prev, insuranceType: value }));
   };
 
-  // Build the dynamic steps array
   const steps = useMemo(() => {
     const baseSteps = [
       { id: 'personal', label: 'Info', key: 'personal' },
@@ -76,14 +85,12 @@ export default function SignUpPage() {
     return baseSteps;
   }, [formData.insuranceType]);
 
-  // Handle case where navigating backwards and a conditional step was removed
   useEffect(() => {
     if (currentStep >= steps.length) {
       setCurrentStep(steps.length - 1);
     }
   }, [steps.length, currentStep]);
 
-  // Validation
   const isStepValid = () => {
     const stepId = steps[currentStep]?.id;
     switch (stepId) {
@@ -134,330 +141,437 @@ export default function SignUpPage() {
     switch (stepId) {
       case 'personal':
         return (
-          <Stack gap={5}>
-            <h2 className="step-title">Personal Info</h2>
-            <p className="step-description">Tell us a bit about yourself</p>
-            <TextInput
-              id="firstName"
-              name="firstName"
-              labelText="First Name"
-              value={formData.firstName}
-              onChange={handleChange}
-              placeholder="e.g. Jane"
-              required
-            />
-            <TextInput
-              id="lastName"
-              name="lastName"
-              labelText="Last Name"
-              value={formData.lastName}
-              onChange={handleChange}
-              placeholder="e.g. Doe"
-              required
-            />
-            <TextInput
-              id="email"
-              name="email"
-              labelText="Email Address"
-              type="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="jane.doe@example.com"
-              required
-            />
-            <TextInput
-              id="phone"
-              name="phone"
-              labelText="Phone Number"
-              type="tel"
-              value={formData.phone}
-              onChange={handleChange}
-              placeholder="(555) 123-4567"
-              required
-            />
-            <TextInput
-              id="dateOfBirth"
-              name="dateOfBirth"
-              labelText="Date of Birth (optional)"
-              type="date"
-              value={formData.dateOfBirth}
-              onChange={handleChange}
-            />
-          </Stack>
+          <>
+            <div className="form-step-header">
+              <h2 className="form-step-title">Personal Information</h2>
+              <div className="form-step-divider" />
+            </div>
+            <p className="form-step-description">Let's start with some basic information about you.</p>
+            <Stack gap={5}>
+              <TextInput
+                id="firstName"
+                name="firstName"
+                labelText="First Name"
+                value={formData.firstName}
+                onChange={handleChange}
+                placeholder="Enter your first name"
+                size="lg"
+                required
+              />
+              <TextInput
+                id="lastName"
+                name="lastName"
+                labelText="Last Name"
+                value={formData.lastName}
+                onChange={handleChange}
+                placeholder="Enter your last name"
+                size="lg"
+                required
+              />
+              <TextInput
+                id="email"
+                name="email"
+                labelText="Email Address"
+                type="email"
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="your.email@example.com"
+                size="lg"
+                required
+              />
+              <TextInput
+                id="phone"
+                name="phone"
+                labelText="Phone Number"
+                type="tel"
+                value={formData.phone}
+                onChange={handleChange}
+                placeholder="(555) 123-4567"
+                size="lg"
+                required
+              />
+              <TextInput
+                id="dateOfBirth"
+                name="dateOfBirth"
+                labelText="Date of Birth"
+                type="date"
+                value={formData.dateOfBirth}
+                onChange={handleChange}
+                size="lg"
+              />
+            </Stack>
+          </>
         );
 
       case 'address':
         return (
-          <Stack gap={5}>
-            <h2 className="step-title">Address</h2>
-            <p className="step-description">Where is your primary residence?</p>
-            <TextInput
-              id="streetAddress"
-              name="streetAddress"
-              labelText="Street Address"
-              value={formData.streetAddress}
-              onChange={handleChange}
-              placeholder="123 Main St"
-              required
-            />
-            <TextInput
-              id="city"
-              name="city"
-              labelText="City"
-              value={formData.city}
-              onChange={handleChange}
-              placeholder="e.g. Austin"
-              required
-            />
-            <div className="form-row-2">
+          <>
+            <div className="form-step-header">
+              <h2 className="form-step-title">Your Address</h2>
+              <div className="form-step-divider" />
+            </div>
+            <p className="form-step-description">Let us know where you live</p>
+            <Stack gap={5}>
+              <TextInput
+                id="streetAddress"
+                name="streetAddress"
+                labelText="Street Address"
+                value={formData.streetAddress}
+                onChange={handleChange}
+                placeholder="123 Main Street"
+                size="lg"
+                required
+              />
+              <TextInput
+                id="city"
+                name="city"
+                labelText="City"
+                value={formData.city}
+                onChange={handleChange}
+                placeholder="Your city"
+                size="lg"
+                required
+              />
               <Select
                 id="state"
                 name="state"
                 labelText="State"
                 value={formData.state}
                 onChange={handleChange}
+                size="lg"
                 required
               >
                 <SelectItem disabled hidden value="" text="Select State" />
-                <SelectItem value="TX" text="Texas" />
+                <SelectItem value="AL" text="Alabama" />
+                <SelectItem value="AK" text="Alaska" />
+                <SelectItem value="AZ" text="Arizona" />
+                <SelectItem value="AR" text="Arkansas" />
                 <SelectItem value="CA" text="California" />
-                <SelectItem value="NY" text="New York" />
+                <SelectItem value="CO" text="Colorado" />
+                <SelectItem value="CT" text="Connecticut" />
+                <SelectItem value="DE" text="Delaware" />
                 <SelectItem value="FL" text="Florida" />
+                <SelectItem value="GA" text="Georgia" />
+                <SelectItem value="HI" text="Hawaii" />
+                <SelectItem value="ID" text="Idaho" />
+                <SelectItem value="IL" text="Illinois" />
+                <SelectItem value="IN" text="Indiana" />
+                <SelectItem value="IA" text="Iowa" />
+                <SelectItem value="KS" text="Kansas" />
+                <SelectItem value="KY" text="Kentucky" />
+                <SelectItem value="LA" text="Louisiana" />
+                <SelectItem value="ME" text="Maine" />
+                <SelectItem value="MD" text="Maryland" />
+                <SelectItem value="MA" text="Massachusetts" />
+                <SelectItem value="MI" text="Michigan" />
+                <SelectItem value="MN" text="Minnesota" />
+                <SelectItem value="MS" text="Mississippi" />
+                <SelectItem value="MO" text="Missouri" />
+                <SelectItem value="MT" text="Montana" />
+                <SelectItem value="NE" text="Nebraska" />
+                <SelectItem value="NV" text="Nevada" />
+                <SelectItem value="NH" text="New Hampshire" />
+                <SelectItem value="NJ" text="New Jersey" />
+                <SelectItem value="NM" text="New Mexico" />
+                <SelectItem value="NY" text="New York" />
+                <SelectItem value="NC" text="North Carolina" />
+                <SelectItem value="ND" text="North Dakota" />
+                <SelectItem value="OH" text="Ohio" />
+                <SelectItem value="OK" text="Oklahoma" />
+                <SelectItem value="OR" text="Oregon" />
+                <SelectItem value="PA" text="Pennsylvania" />
+                <SelectItem value="RI" text="Rhode Island" />
+                <SelectItem value="SC" text="South Carolina" />
+                <SelectItem value="SD" text="South Dakota" />
+                <SelectItem value="TN" text="Tennessee" />
+                <SelectItem value="TX" text="Texas" />
+                <SelectItem value="UT" text="Utah" />
+                <SelectItem value="VT" text="Vermont" />
+                <SelectItem value="VA" text="Virginia" />
+                <SelectItem value="WA" text="Washington" />
+                <SelectItem value="WV" text="West Virginia" />
+                <SelectItem value="WI" text="Wisconsin" />
+                <SelectItem value="WY" text="Wyoming" />
               </Select>
               <TextInput
                 id="zipCode"
                 name="zipCode"
-                labelText="ZIP Code"
+                labelText="Zip"
                 value={formData.zipCode}
                 onChange={handleChange}
                 placeholder="12345"
+                size="lg"
                 required
               />
-            </div>
-          </Stack>
+            </Stack>
+          </>
         );
 
       case 'insurance':
         return (
-          <Stack gap={5}>
-            <h2 className="step-title">Insurance Type</h2>
-            <p className="step-description">What kind of coverage are you looking for?</p>
-            <TileGroup
-              name="insuranceType"
-              defaultSelected={formData.insuranceType}
-              onChange={handleTileChange}
-              className="insurance-type-group"
-              legend="Insurance Type Options"
-            >
-              <RadioTile value="car" id="type-car">
-                <div className="tile-content">
-                  <Car size={32} />
-                  <h3>Car Insurance</h3>
-                  <p>Protect your vehicle with comprehensive coverage</p>
-                </div>
-              </RadioTile>
-              <RadioTile value="home" id="type-home">
-                <div className="tile-content">
-                  <HomeIcon size={32} />
-                  <h3>Home Insurance</h3>
-                  <p>Secure your property and belongings</p>
-                </div>
-              </RadioTile>
-              <RadioTile value="both" id="type-both">
-                <div className="tile-content">
-                  <div className="tile-icons">
-                    <Car size={32} />
-                    <HomeIcon size={32} />
+          <>
+            <div className="form-step-header">
+              <h2 className="form-step-title">What Will You Insure</h2>
+              <div className="form-step-divider" />
+            </div>
+            <p className="form-step-description">Which insurance coverage are you looking for</p>
+            <div className="insurance-options">
+              {[
+                {
+                  value: 'car',
+                  title: 'Car Insurance',
+                  description: 'Get comprehensive coverage for your vehicle',
+                  icons: [<CarSVG key="car" />]
+                },
+                {
+                  value: 'home',
+                  title: 'Home Insurance',
+                  description: 'Protect your most important asset for your family',
+                  icons: [<HomeSVG key="home" />]
+                },
+                {
+                  value: 'both',
+                  title: 'Both Home and Car',
+                  description: 'Insure both and get bundle savings',
+                  icons: [<CarSVG key="car" />, <HomeSVG key="home" />]
+                }
+              ].map(({ value, title, description, icons }) => (
+                <button
+                  key={value}
+                  type="button"
+                  className={`insurance-option-tile ${formData.insuranceType === value ? 'insurance-option-tile--selected' : ''}`}
+                  onClick={() => selectInsuranceType(value)}
+                >
+                  <div className="insurance-option-icons">{icons}</div>
+                  <div className="insurance-option-text">
+                    <h3 className="insurance-option-title">{title}</h3>
+                    <p className="insurance-option-description">{description}</p>
                   </div>
-                  <h3>Both Car & Home</h3>
-                  <p>Bundle and save with combined coverage</p>
-                </div>
-              </RadioTile>
-            </TileGroup>
-          </Stack>
+                </button>
+              ))}
+            </div>
+          </>
         );
 
       case 'car':
         return (
-          <Stack gap={5}>
-            <h2 className="step-title">Car Details</h2>
-            <p className="step-description">Tell us about your car</p>
-            <TextInput
-              id="carMake"
-              name="carMake"
-              labelText="Make"
-              value={formData.carMake}
-              onChange={handleChange}
-              placeholder="e.g. Toyota, Ford"
-              required
-            />
-            <TextInput
-              id="carModel"
-              name="carModel"
-              labelText="Model"
-              value={formData.carModel}
-              onChange={handleChange}
-              placeholder="e.g. Corolla, Bronco"
-              required
-            />
-            <Select
-              id="carYear"
-              name="carYear"
-              labelText="Year"
-              value={formData.carYear}
-              onChange={handleChange}
-              required
-            >
-              <SelectItem disabled hidden value="" text="Select Year" />
-              {Array.from({ length: 30 }, (_, i) => 2025 - i).map(year => (
-                <SelectItem key={year} value={year.toString()} text={year.toString()} />
-              ))}
-            </Select>
-            <TextInput
-              id="carVin"
-              name="carVin"
-              labelText="VIN (optional)"
-              helperText="17 digits"
-              value={formData.carVin}
-              onChange={handleChange}
-              placeholder=""
-            />
-          </Stack>
+          <>
+            <div className="form-step-header">
+              <h2 className="form-step-title">Car Details</h2>
+              <div className="form-step-divider" />
+            </div>
+            <p className="form-step-description">Tell us about your car</p>
+            <Stack gap={5}>
+              <TextInput
+                id="carMake"
+                name="carMake"
+                labelText="Make"
+                value={formData.carMake}
+                onChange={handleChange}
+                placeholder="e.g. Toyota, Ford"
+                size="lg"
+                required
+              />
+              <TextInput
+                id="carModel"
+                name="carModel"
+                labelText="Model"
+                value={formData.carModel}
+                onChange={handleChange}
+                placeholder="e.g. Corolla, Bronco"
+                size="lg"
+                required
+              />
+              <Select
+                id="carYear"
+                name="carYear"
+                labelText="Year"
+                value={formData.carYear}
+                onChange={handleChange}
+                size="lg"
+                required
+              >
+                <SelectItem disabled hidden value="" text="Select Year" />
+                {Array.from({ length: 30 }, (_, i) => 2025 - i).map(year => (
+                  <SelectItem key={year} value={year.toString()} text={year.toString()} />
+                ))}
+              </Select>
+              <NumberInput
+                id="carMileage"
+                name="carMileage"
+                label="Mileage"
+                value={formData.carMileage || ''}
+                onChange={(e, { value }) => setFormData(prev => ({ ...prev, carMileage: value }))}
+                min={0}
+                size="lg"
+              />
+              <NumberInput
+                id="carMilesPerYear"
+                name="carMilesPerYear"
+                label="Miles driven per year"
+                value={formData.carMilesPerYear || ''}
+                onChange={(e, { value }) => setFormData(prev => ({ ...prev, carMilesPerYear: value }))}
+                min={0}
+                size="lg"
+              />
+              <TextInput
+                id="carVin"
+                name="carVin"
+                labelText="VIN (optional)"
+                helperText="17 digits"
+                value={formData.carVin}
+                onChange={handleChange}
+                placeholder=""
+                size="lg"
+              />
+            </Stack>
+          </>
         );
 
       case 'home':
         return (
-          <Stack gap={5}>
-            <h2 className="step-title">Home Details</h2>
-            <p className="step-description">Tell us about your home</p>
-            <Select
-              id="homeType"
-              name="homeType"
-              labelText="Home Type"
-              value={formData.homeType}
-              onChange={handleChange}
-              required
-            >
-              <SelectItem disabled hidden value="" text="Select Type" />
-              <SelectItem value="single-family" text="Single Family Home" />
-              <SelectItem value="townhouse" text="Townhouse" />
-              <SelectItem value="condo" text="Condo" />
-              <SelectItem value="apartment" text="Apartment" />
-            </Select>
-            
-            <Select
-              id="homeYear"
-              name="homeYear"
-              labelText="Year Built"
-              value={formData.homeYear}
-              onChange={handleChange}
-              required
-            >
-              <SelectItem disabled hidden value="" text="Select Year" />
-              {Array.from({ length: 226 }, (_, i) => 2025 - i).map(year => (
-                <SelectItem key={year} value={year.toString()} text={year.toString()} />
-              ))}
-            </Select>
-            
-            <NumberInput
-              id="homeSquareFeet"
-              name="homeSquareFeet"
-              label="Square Feet"
-              helperText="We'll confirm this more accurately later"
-              value={formData.homeSquareFeet || ''}
-              onChange={(e, { value }) => setFormData(prev => ({ ...prev, homeSquareFeet: value }))}
-              min={0}
-              invalidText="Square feet is required"
-            />
-            
-            <NumberInput
-              id="homeValue"
-              name="homeValue"
-              label="Estimated Home Value"
-              helperText="We'll confirm this more accurately later"
-              value={formData.homeValue || ''}
-              onChange={(e, { value }) => setFormData(prev => ({ ...prev, homeValue: value }))}
-              min={0}
-            />
-          </Stack>
+          <>
+            <div className="form-step-header">
+              <h2 className="form-step-title">Property Details</h2>
+              <div className="form-step-divider" />
+            </div>
+            <p className="form-step-description">Tell us about your home</p>
+            <Stack gap={5}>
+              <Select
+                id="homeType"
+                name="homeType"
+                labelText="Home Type"
+                value={formData.homeType}
+                onChange={handleChange}
+                size="lg"
+                required
+              >
+                <SelectItem disabled hidden value="" text="Select Type" />
+                <SelectItem value="single-family" text="Single Family Home" />
+                <SelectItem value="townhouse" text="Townhouse" />
+                <SelectItem value="condo" text="Condo" />
+                <SelectItem value="apartment" text="Apartment" />
+              </Select>
+              <Select
+                id="homeYear"
+                name="homeYear"
+                labelText="Year Built"
+                value={formData.homeYear}
+                onChange={handleChange}
+                size="lg"
+                required
+              >
+                <SelectItem disabled hidden value="" text="Select Year" />
+                {Array.from({ length: 226 }, (_, i) => 2025 - i).map(year => (
+                  <SelectItem key={year} value={year.toString()} text={year.toString()} />
+                ))}
+              </Select>
+              <NumberInput
+                id="homeSquareFeet"
+                name="homeSquareFeet"
+                label="Square Feet"
+                helperText="We'll confirm this more accurately later"
+                value={formData.homeSquareFeet || ''}
+                onChange={(e, { value }) => setFormData(prev => ({ ...prev, homeSquareFeet: value }))}
+                min={0}
+                size="lg"
+              />
+              <NumberInput
+                id="homeValue"
+                name="homeValue"
+                label="Estimated Home Value"
+                helperText="We'll confirm this more accurately later"
+                value={formData.homeValue || ''}
+                onChange={(e, { value }) => setFormData(prev => ({ ...prev, homeValue: value }))}
+                min={0}
+                size="lg"
+              />
+            </Stack>
+          </>
         );
 
       case 'coverage':
         return (
-          <Stack gap={5}>
-            <h2 className="step-title">Coverage Preferences</h2>
-            <p className="step-description">Choose your coverage level and deductible</p>
-            <Select
-              id="coverageLevel"
-              name="coverageLevel"
-              labelText="Coverage Level"
-              value={formData.coverageLevel}
-              onChange={handleChange}
-              required
-            >
-              <SelectItem disabled hidden value="" text="Select Level" />
-              <SelectItem value="basic" text="Basic (State Minimum)" />
-              <SelectItem value="standard" text="Standard" />
-              <SelectItem value="premium" text="Premium" />
-            </Select>
-            <Select
-              id="deductible"
-              name="deductible"
-              labelText="Deductible"
-              value={formData.deductible}
-              onChange={handleChange}
-              required
-            >
-              <SelectItem disabled hidden value="" text="Select Deductible" />
-              <SelectItem value="500" text="$500" />
-              <SelectItem value="1000" text="$1,000" />
-              <SelectItem value="2500" text="$2,500" />
-            </Select>
-          </Stack>
+          <>
+            <div className="form-step-header">
+              <h2 className="form-step-title">Coverage Preferences</h2>
+              <div className="form-step-divider" />
+            </div>
+            <p className="form-step-description">Choose your coverage level and deductible</p>
+            <Stack gap={5}>
+              <Select
+                id="coverageLevel"
+                name="coverageLevel"
+                labelText="Coverage Level"
+                value={formData.coverageLevel}
+                onChange={handleChange}
+                size="lg"
+                required
+              >
+                <SelectItem disabled hidden value="" text="Select Level" />
+                <SelectItem value="basic" text="Basic (State Minimum)" />
+                <SelectItem value="standard" text="Standard" />
+                <SelectItem value="premium" text="Premium" />
+              </Select>
+              <Select
+                id="deductible"
+                name="deductible"
+                labelText="Deductible"
+                value={formData.deductible}
+                onChange={handleChange}
+                size="lg"
+                required
+              >
+                <SelectItem disabled hidden value="" text="Select Deductible" />
+                <SelectItem value="500" text="$500" />
+                <SelectItem value="1000" text="$1,000" />
+                <SelectItem value="2500" text="$2,500" />
+              </Select>
+            </Stack>
+          </>
         );
 
       case 'review':
         return (
-          <Stack gap={5}>
-            <h2 className="step-title">Review & Confirm</h2>
-            <p className="step-description">Please verify your information before submitting</p>
-            
-            <div className="review-section">
+          <>
+            <div className="form-step-header">
+              <h2 className="form-step-title">Review & Confirm</h2>
+              <div className="form-step-divider" />
+            </div>
+            <p className="form-step-description">Please verify your information before submitting</p>
+            <div className="review-tiles">
               <Tile>
                 <h4>Personal Info</h4>
                 <p>{formData.firstName} {formData.lastName}</p>
                 <p>{formData.email}</p>
                 <p>{formData.phone}</p>
               </Tile>
-              
               <Tile>
                 <h4>Address</h4>
                 <p>{formData.streetAddress}</p>
                 <p>{formData.city}, {formData.state} {formData.zipCode}</p>
               </Tile>
-              
               {(formData.insuranceType === 'car' || formData.insuranceType === 'both') && (
                 <Tile>
                   <h4>Car Details</h4>
                   <p>{formData.carYear} {formData.carMake} {formData.carModel}</p>
+                  {formData.carMileage && <p>{formData.carMileage} mi</p>}
                 </Tile>
               )}
-              
               {(formData.insuranceType === 'home' || formData.insuranceType === 'both') && (
                 <Tile>
-                  <h4>Home Details</h4>
-                  <p>{formData.homeType}, Built in {formData.homeYear}</p>
+                  <h4>Property Details</h4>
+                  <p>{formData.homeType}, Built {formData.homeYear}</p>
                   <p>{formData.homeSquareFeet} sq ft</p>
                 </Tile>
               )}
-              
               <Tile>
-                <h4>Coverage Preferences</h4>
+                <h4>Coverage</h4>
                 <p>Level: {formData.coverageLevel}</p>
                 <p>Deductible: ${formData.deductible}</p>
               </Tile>
             </div>
-          </Stack>
+          </>
         );
 
       default:
@@ -465,26 +579,46 @@ export default function SignUpPage() {
     }
   };
 
+  const isFirstStep = currentStep === 0;
+  const isLastStep = currentStep === steps.length - 1;
+
   return (
-    <Grid className="signup-page">
-      <Column sm={4} md={8} lg={16}>
-        <div className="signup-container">
-          <div className="breadcrumb-container">
-            <StepBreadcrumb 
-              steps={steps} 
-              currentIndex={currentStep} 
-              spaceEqually={true} 
-            />
-          </div>
-          
-          <div className="signup-form-container">
-            <Form onSubmit={handleSubmit}>
-              {renderStepContent()}
-              
-              <div className="signup-actions">
-                {currentStep > 0 && (
-                  <Button 
-                    kind="secondary" 
+    <div className="signup-page">
+      <div className="signup-page-inner">
+        {/* Red hero banner */}
+        <div className="signup-hero">
+          <h1 className="signup-hero-title">Sign Up for InsureCo</h1>
+          <p className="signup-hero-subtitle">Get started with your insurance coverage in just a few steps</p>
+        </div>
+
+        {/* Progress indicator card */}
+        <div className="signup-progress-card">
+          <StepBreadcrumb
+            steps={steps}
+            currentIndex={currentStep}
+            spaceEqually={true}
+          />
+        </div>
+
+        {/* Form card */}
+        <div className="signup-form-card">
+          <Form onSubmit={handleSubmit}>
+            {renderStepContent()}
+
+            <div className="signup-form-actions">
+              {!isFirstStep && (
+                <Button
+                  kind="tertiary"
+                  onClick={() => navigate('/')}
+                  className="btn-cancel"
+                >
+                  Cancel
+                </Button>
+              )}
+              <div className="signup-form-actions-right">
+                {!isFirstStep && (
+                  <Button
+                    kind="secondary"
                     onClick={prevStep}
                     renderIcon={ArrowLeft}
                     className="btn-back"
@@ -492,10 +626,9 @@ export default function SignUpPage() {
                     Back
                   </Button>
                 )}
-                
-                {currentStep < steps.length - 1 ? (
-                  <Button 
-                    kind="primary" 
+                {!isLastStep ? (
+                  <Button
+                    kind="primary"
                     onClick={nextStep}
                     disabled={!isStepValid()}
                     renderIcon={ArrowRight}
@@ -504,8 +637,8 @@ export default function SignUpPage() {
                     Next
                   </Button>
                 ) : (
-                  <Button 
-                    kind="primary" 
+                  <Button
+                    kind="primary"
                     type="submit"
                     disabled={!isStepValid()}
                     renderIcon={Checkmark}
@@ -515,10 +648,10 @@ export default function SignUpPage() {
                   </Button>
                 )}
               </div>
-            </Form>
-          </div>
+            </div>
+          </Form>
         </div>
-      </Column>
-    </Grid>
+      </div>
+    </div>
   );
 }
