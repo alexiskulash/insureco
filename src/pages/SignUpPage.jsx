@@ -57,17 +57,17 @@ export default function SignUpPage() {
   // Build the dynamic steps array
   const steps = useMemo(() => {
     const baseSteps = [
-      { id: 'personal', label: 'Personal Info', key: 'personal' },
+      { id: 'personal', label: 'Info', key: 'personal' },
       { id: 'address', label: 'Address', key: 'address' },
-      { id: 'insurance', label: 'Insurance Type', key: 'insurance' }
+      { id: 'insurance', label: 'Type', key: 'insurance' }
     ];
 
     const { insuranceType } = formData;
     if (insuranceType === 'car' || insuranceType === 'both') {
-      baseSteps.push({ id: 'car', label: 'Car Details', key: 'car' });
+      baseSteps.push({ id: 'car', label: 'Car', key: 'car' });
     }
     if (insuranceType === 'home' || insuranceType === 'both') {
-      baseSteps.push({ id: 'home', label: 'Home Details', key: 'home' });
+      baseSteps.push({ id: 'home', label: 'Home', key: 'home' });
     }
 
     baseSteps.push({ id: 'coverage', label: 'Coverage', key: 'coverage' });
