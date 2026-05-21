@@ -1,0 +1,173 @@
+@use '../styles/tokens' as *;
+
+.signup-page {
+  padding-top: var(--spacing-05);
+  padding-bottom: var(--spacing-09);
+  
+  .signup-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb-container {
+    margin-bottom: var(--spacing-07);
+    overflow-x: auto;
+    padding-bottom: var(--spacing-03);
+  }
+
+  .signup-form-container {
+    background: var(--background-secondary);
+    padding: var(--spacing-05);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--card-shadow);
+
+    @media (min-width: 672px) {
+      padding: var(--spacing-07);
+    }
+  }
+
+  .step-title {
+    font-size: var(--heading-h3-size);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-02);
+  }
+
+  .step-description {
+    font-size: var(--body-md-size);
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-05);
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-05);
+
+    @media (min-width: 672px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .insurance-type-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-05);
+
+    @media (min-width: 672px) {
+      flex-direction: row;
+      
+      .cds--tile {
+        flex: 1;
+      }
+    }
+
+    .cds--tile {
+      padding: 0;
+      min-height: 100px;
+      
+      @media (min-width: 672px) {
+        min-height: 120px;
+      }
+
+      &.cds--tile--is-selected {
+        border: 3px solid var(--interactive-primary);
+        background-color: var(--background-selected);
+        
+        .tile-content {
+          svg {
+            fill: var(--interactive-primary);
+          }
+        }
+      }
+    }
+
+    .tile-content {
+      padding: var(--spacing-05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--spacing-03);
+
+      svg {
+        fill: var(--text-primary);
+      }
+
+      h3 {
+        font-size: var(--heading-h5-size);
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-primary);
+      }
+
+      p {
+        font-size: var(--body-sm-size);
+        color: var(--text-secondary);
+      }
+
+      .tile-icons {
+        display: flex;
+        gap: var(--spacing-03);
+      }
+    }
+  }
+
+  .review-section {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-05);
+
+    @media (min-width: 672px) {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .cds--tile {
+      background: var(--background-tertiary);
+      border: 1px solid var(--border-subtle);
+
+      h4 {
+        font-size: var(--heading-h5-size);
+        font-weight: var(--font-weight-semibold);
+        color: var(--text-primary);
+        margin-bottom: var(--spacing-03);
+        border-bottom: 1px solid var(--border-subtle);
+        padding-bottom: var(--spacing-02);
+      }
+
+      p {
+        font-size: var(--body-sm-size);
+        color: var(--text-primary);
+        margin-bottom: var(--spacing-02);
+      }
+    }
+  }
+
+  .signup-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-05);
+    margin-top: var(--spacing-07);
+    padding-top: var(--spacing-05);
+    border-top: 1px solid var(--border-subtle);
+
+    @media (min-width: 672px) {
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+
+    button {
+      width: 100%;
+      justify-content: space-between;
+
+      @media (min-width: 672px) {
+        width: auto;
+      }
+    }
+
+    .btn-back {
+      @media (min-width: 672px) {
+        margin-right: auto;
+      }
+    }
+  }
+}
