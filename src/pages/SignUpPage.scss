@@ -1,0 +1,264 @@
+@use '../styles/tokens' as *;
+
+.signup-page {
+  background: linear-gradient(135deg, #f4f4f4 70.71%, #fff 0%);
+  min-height: 100vh;
+  padding: var(--spacing-05) var(--spacing-05) var(--spacing-09);
+
+  @media (min-width: 672px) {
+    padding: var(--spacing-07) var(--spacing-07) var(--spacing-09);
+  }
+}
+
+.signup-page-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-05);
+}
+
+// ── Hero Banner ─────────────────────────────────────────────────────────────
+
+.signup-hero {
+  background: linear-gradient(135deg, #a2191f 70.71%, #da1e28 0%);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px 0 rgba(218, 30, 40, 0.15);
+  padding: var(--spacing-07) var(--spacing-05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-03);
+  text-align: center;
+
+  @media (min-width: 672px) {
+    padding: var(--spacing-08) var(--spacing-09);
+  }
+}
+
+.signup-hero-title {
+  color: #fff;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+
+  @media (min-width: 672px) {
+    font-size: 28px;
+  }
+}
+
+.signup-hero-subtitle {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+
+  @media (min-width: 672px) {
+    font-size: 16px;
+  }
+}
+
+// ── Progress Card ────────────────────────────────────────────────────────────
+
+.signup-progress-card {
+  background: #f4f4f4;
+  border-top: 1px solid var(--interactive-primary);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-05) var(--spacing-05);
+
+  @media (min-width: 672px) {
+    padding: 18px;
+  }
+}
+
+// ── Form Card ────────────────────────────────────────────────────────────────
+
+.signup-form-card {
+  background: #f4f4f4;
+  border-top: 5px solid var(--interactive-primary);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.1), 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-05);
+  overflow: hidden;
+
+  @media (min-width: 672px) {
+    padding: 24px;
+  }
+}
+
+// ── Step Header ──────────────────────────────────────────────────────────────
+
+.form-step-header {
+  margin-bottom: var(--spacing-05);
+}
+
+.form-step-title {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin: 0 0 var(--spacing-03);
+  line-height: 1.2;
+
+  @media (min-width: 672px) {
+    font-size: 24px;
+  }
+}
+
+.form-step-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--interactive-primary);
+}
+
+.form-step-description {
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 var(--spacing-06);
+}
+
+// ── Insurance Type Tiles ─────────────────────────────────────────────────────
+
+.insurance-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-03);
+}
+
+.insurance-option-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-05);
+  width: 100%;
+  background: var(--background-primary);
+  border: none;
+  padding: var(--spacing-05);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    background: var(--background-hover);
+  }
+
+  &--selected {
+    background: var(--background-primary);
+    outline: 2px solid var(--interactive-primary);
+    outline-offset: -2px;
+  }
+
+  svg {
+    fill: var(--text-primary);
+    flex-shrink: 0;
+  }
+}
+
+.insurance-option-icons {
+  display: flex;
+  gap: var(--spacing-03);
+  flex-shrink: 0;
+}
+
+.insurance-option-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-02);
+}
+
+.insurance-option-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+
+  @media (min-width: 672px) {
+    font-size: 20px;
+  }
+}
+
+.insurance-option-description {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
+// ── Review Tiles ─────────────────────────────────────────────────────────────
+
+.review-tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-05);
+
+  @media (min-width: 672px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cds--tile {
+    background: var(--background-primary);
+    border: 1px solid var(--border-subtle);
+
+    h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-03);
+      padding-bottom: var(--spacing-02);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    p {
+      font-size: 14px;
+      color: var(--text-primary);
+      margin: 0 0 var(--spacing-02);
+    }
+  }
+}
+
+// ── Form Actions ─────────────────────────────────────────────────────────────
+
+.signup-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-04);
+  margin-top: var(--spacing-07);
+  padding-top: var(--spacing-06);
+  border-top: 1px solid var(--interactive-primary);
+  flex-wrap: wrap;
+
+  .btn-cancel {
+    margin-right: auto;
+  }
+}
+
+.signup-form-actions-right {
+  display: flex;
+  gap: var(--spacing-04);
+}
+
+// ── Responsive button full-width on mobile ───────────────────────────────────
+
+@media (max-width: 671px) {
+  .signup-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+
+    .btn-cancel {
+      margin-right: 0;
+    }
+  }
+
+  .signup-form-actions-right {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .cds--btn {
+    width: 100%;
+    max-width: 100%;
+    justify-content: space-between;
+  }
+}
