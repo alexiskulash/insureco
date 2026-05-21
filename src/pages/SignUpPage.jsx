@@ -8,7 +8,9 @@ import {
   Select,
   SelectItem,
   Button,
-  Tile
+  Tile,
+  TileGroup,
+  RadioTile
 } from '@carbon/react';
 import { ArrowRight, ArrowLeft, Checkmark } from '@carbon/icons-react';
 import StepBreadcrumb from '../components/StepBreadcrumb';
@@ -451,39 +453,48 @@ export default function SignUpPage() {
             </div>
             <p className="form-step-description">Which insurance coverage are you looking for</p>
             <div className="insurance-options">
-              {[
-                {
-                  value: 'car',
-                  title: 'Car Insurance',
-                  description: 'Get comprehensive coverage for your vehicle',
-                  icons: [<CarSVG key="car" />]
-                },
-                {
-                  value: 'home',
-                  title: 'Home Insurance',
-                  description: 'Protect your most important asset for your family',
-                  icons: [<HomeSVG key="home" />]
-                },
-                {
-                  value: 'both',
-                  title: 'Both Home and Car',
-                  description: 'Insure both and get bundle savings',
-                  icons: [<CarSVG key="car" />, <HomeSVG key="home" />]
-                }
-              ].map(({ value, title, description, icons }) => (
-                <button
-                  key={value}
-                  type="button"
-                  className={`insurance-option-tile ${formData.insuranceType === value ? 'insurance-option-tile--selected' : ''}`}
-                  onClick={() => selectInsuranceType(value)}
-                >
-                  <div className="insurance-option-icons">{icons}</div>
-                  <div className="insurance-option-text">
-                    <h3 className="insurance-option-title">{title}</h3>
-                    <p className="insurance-option-description">{description}</p>
-                  </div>
-                </button>
-              ))}
+              <TileGroup
+                name="insuranceType"
+                valueSelected={formData.insuranceType}
+                onChange={(value) => selectInsuranceType(value)}
+                style={{ width: '100%', gap: 'var(--spacing-03)', display: 'flex', flexDirection: 'column' }}
+              >
+                {[
+                  {
+                    value: 'car',
+                    title: 'Car Insurance',
+                    description: 'Get comprehensive coverage for your vehicle',
+                    icons: [<CarSVG key="car" />]
+                  },
+                  {
+                    value: 'home',
+                    title: 'Home Insurance',
+                    description: 'Protect your most important asset for your family',
+                    icons: [<HomeSVG key="home" />]
+                  },
+                  {
+                    value: 'both',
+                    title: 'Both Home and Car',
+                    description: 'Insure both and get bundle savings',
+                    icons: [<CarSVG key="car" />, <HomeSVG key="home" />]
+                  }
+                ].map(({ value, title, description, icons }) => (
+                  <RadioTile
+                    key={value}
+                    id={`insurance-type-${value}`}
+                    value={value}
+                    className="insurance-option-tile"
+                  >
+                    <div className="insurance-option-content">
+                      <div className="insurance-option-icons">{icons}</div>
+                      <div className="insurance-option-text">
+                        <h3 className="insurance-option-title">{title}</h3>
+                        <p className="insurance-option-description">{description}</p>
+                      </div>
+                    </div>
+                  </RadioTile>
+                ))}
+              </TileGroup>
             </div>
           </>
         );
