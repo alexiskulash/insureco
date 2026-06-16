@@ -1,0 +1,299 @@
+@use '../../styles/tokens' as *;
+
+// ─── Primary Explainer ────────────────────────────────────────────────────────
+
+.ai-explainer {
+  position: relative;
+  width: 320px;
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+}
+
+// Caret sits outside the overflow shell so it isn't clipped
+.ai-explainer__caret-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 8px;
+  z-index: 5;
+}
+
+.ai-explainer__caret {
+  position: absolute;
+  bottom: 0;
+  // fill matches the white bg so it looks like a cutout
+}
+
+.ai-explainer__caret-border {
+  position: absolute;
+  bottom: -0.5px;
+}
+
+// Shell clips backgrounds but not the caret
+.ai-explainer__shell {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  // We'll handle the border via the gradient-border overlay
+}
+
+// Solid white background
+.ai-explainer__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #fff;
+  border-radius: 8px;
+}
+
+// Blue AI aura gradient from bottom
+.ai-explainer__aura {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(69, 137, 255, 0.10) 100%);
+  box-shadow: 0 -80px 70px -65px rgba(15, 98, 254, 0.10) inset;
+}
+
+// Gradient border using mask technique
+.ai-explainer__gradient-border {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 8px;
+  padding: 1px;
+  background: linear-gradient(0deg, #78A9FF 0%, rgba(166, 200, 255, 0.64) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+// Scrollable content area
+.ai-explainer__scroll-area {
+  position: relative;
+  z-index: 2;
+  max-height: 580px;
+  overflow-y: auto;
+  padding: 24px 24px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(141, 141, 141, 0.3) transparent;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(141, 141, 141, 0.3);
+    border-radius: 2px;
+  }
+}
+
+// Sections
+.ai-explainer__section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+
+  &--header {
+    gap: 8px;
+  }
+
+  &--divided {
+    border-top: 1px solid #e0e0e0;
+    padding-top: 24px;
+  }
+}
+
+.ai-explainer__subsection {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// Typography
+.ai-explainer__eyebrow {
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.16px;
+  color: #525252;
+}
+
+.ai-explainer__title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 36px;
+  color: #161616;
+}
+
+.ai-explainer__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.16px;
+  color: #525252;
+}
+
+.ai-explainer__label {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.16px;
+  color: #525252;
+}
+
+.ai-explainer__body-text {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.16px;
+  color: #161616;
+}
+
+// Lists
+.ai-explainer__ordered-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  list-style: decimal;
+}
+
+.ai-explainer__dash-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+
+  li::before {
+    content: '– ';
+    color: #161616;
+  }
+}
+
+.ai-explainer__list-item {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.16px;
+  color: #161616;
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+// Link styling
+.ai-explainer__link.cds--link {
+  font-size: 14px;
+  line-height: 18px;
+  letter-spacing: 0.16px;
+  color: #0f62fe;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+// Spacer keeps content visible above footer
+.ai-explainer__footer-spacer {
+  height: 72px;
+}
+
+// Gradient feather fades content into footer
+.ai-explainer__feather {
+  position: absolute;
+  bottom: 48px; // height of footer
+  left: 0;
+  right: 0;
+  height: 32px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, #fff 100%);
+  border-radius: 0;
+}
+
+// Sticky actions footer
+.ai-explainer__footer {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  height: 48px;
+  backdrop-filter: blur(42.5px);
+}
+
+.ai-explainer__footer-btn.cds--btn {
+  border-radius: 0 0 8px 0;
+  height: 48px;
+  padding: 15px 64px 15px 16px;
+  font-size: 14px;
+  line-height: 18px;
+  background-color: #0f62fe;
+  border-color: #0f62fe;
+
+  &:hover {
+    background-color: #0353e9;
+    border-color: #0353e9;
+  }
+}
+
+// ─── Secondary Explainer ──────────────────────────────────────────────────────
+
+.ai-explainer-secondary {
+  position: relative;
+  width: 320px;
+  border-radius: 8px;
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+.ai-explainer-secondary__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.ai-explainer-secondary__aura {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(69, 137, 255, 0.10) 100%);
+}
+
+.ai-explainer-secondary__message {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 32px 24px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.16px;
+  color: #525252;
+}
+
+// Blue gradient border via mask technique
+.ai-explainer-secondary__border {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 8px;
+  padding: 1px;
+  background: #78A9FF;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}

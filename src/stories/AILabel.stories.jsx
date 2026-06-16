@@ -1,6 +1,7 @@
 import React from 'react';
 import { AILabel, AILabelContent, AILabelActions, Button, IconButton } from '@carbon/react';
 import { View, FolderOpen, Folders } from '@carbon/icons-react';
+import { AIExplainer, AIExplainerSecondary } from '../components/AIExplainer/AIExplainer';
 
 export default {
   title: 'Components/AILabel',
@@ -59,3 +60,37 @@ export const Sizes = () => (
     </div>
   </div>
 );
+
+export const ExplainerPrimary = () => (
+  <div style={{ padding: '3rem', display: 'flex', gap: '2rem', alignItems: 'flex-start', flexWrap: 'wrap' }}>
+    <AIExplainer
+      title="Name of feature"
+      description="High level 1-2 sentence description of how the AI is being used in the UI."
+      howItWorks={[
+        { keyword: 'Key word.', description: 'Description of key word.' },
+        { keyword: 'Key word.', description: 'Description of key word.' },
+        { keyword: 'Key word.', description: 'Description of key word.' },
+      ]}
+      dataTypes={[
+        { name: 'Data type 1.', description: "Explain how it's used." },
+        { name: 'Data type 2.', description: "Explain how it's used." },
+        { name: 'Data type 3.', description: "Explain how it's used." },
+      ]}
+      aiModel={{ label: 'granite.13b.v2.instruct', href: '#' }}
+      additionalDetails="Additional information about data used to fine tune and/or train the model"
+      trainingDataSet={{ label: 'IBM Security data piles', href: '#' }}
+      onViewDetails={() => alert('View details clicked')}
+    />
+    <AIExplainerSecondary message="AI was used to generate this response" />
+  </div>
+);
+
+ExplainerPrimary.storyName = 'AI Explainer';
+
+export const ExplainerSecondaryOnly = () => (
+  <div style={{ padding: '3rem' }}>
+    <AIExplainerSecondary message="AI was used to generate this response" />
+  </div>
+);
+
+ExplainerSecondaryOnly.storyName = 'AI Explainer – Secondary';
